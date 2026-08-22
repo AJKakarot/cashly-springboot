@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:cashly-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+
+cashly:
+  jwt:
+    secret: test-secret-key-at-least-32-characters-long
+    expiration-ms: 3600000
+  cors:
+    allowed-origins: http://localhost:3000
+  groq:
+    api-key: test-key
+    chat-model: openai/gpt-oss-120b
+    whisper-model: whisper-large-v3-turbo
+  cloudinary:
+    cloud-name: test
+    api-key: test
+    api-secret: test
+    folder: test
+  google:
+    client-id: test-client-id
